@@ -1,35 +1,70 @@
-import React, { useState } from 'react';
-import { 
-  Terminal, 
-  ExternalLink, 
-  Mail, 
-  MessageSquare, 
-  Github, 
-  Linkedin, 
-  Copy, 
-  Check, 
-  Sparkles,
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  Terminal,
+  ExternalLink,
+  Mail,
+  MessageSquare,
+  Github,
+  Linkedin,
+  Copy,
+  Check,
   ArrowUpRight
 } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [iframeLoading, setIframeLoading] = useState(true);
+  const copyTimerRef = useRef<number | null>(null);
 
   const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSec-0rNrSF2-xP_PccbsVgZXdvJ2UmsRWZpJN8VaoXstI38rw/viewform";
   const googleFormEmbedUrl = "https://docs.google.com/forms/d/e/1FAIpQLSec-0rNrSF2-xP_PccbsVgZXdvJ2UmsRWZpJN8VaoXstI38rw/viewform?embedded=true";
+  const whatsappUrl = `https://wa.me/919508355456?text=${encodeURIComponent(
+    "Hi Vinayak, I saw your portfolio and would like to discuss custom software development for our operation."
+  )}`;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('vinayakmishra923@gmail.com');
+  useEffect(() => {
+    const fallbackTimer = window.setTimeout(() => {
+      setIframeLoading(false);
+    }, 5000);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    const email = 'vinayakmishra923@gmail.com';
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent(
-      `Hi Vinayak, I saw your portfolio and would like to discuss custom software development for our operation.`
-    );
-    window.open(`https://wa.me/919508355456?text=${text}`, '_blank');
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (
@@ -101,9 +136,6 @@ export const ContactSection: React.FC = () => {
               title="Vinayak Mishra Client Intake Form"
               width="100%"
               height="740"
-              frameBorder="0"
-              marginHeight={0}
-              marginWidth={0}
               className="w-full h-[740px] border-0"
               onLoad={() => setIframeLoading(false)}
             >
@@ -133,24 +165,27 @@ export const ContactSection: React.FC = () => {
                   <span className="truncate">Email Me</span>
                 </a>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
                   className="p-1 text-slate-500 hover:text-white cursor-pointer"
                   title="Copy email to clipboard"
+                  aria-label="Copy email to clipboard"
                 >
                   {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
 
               {/* WhatsApp direct link */}
-              <button
-                type="button"
-                onClick={handleWhatsApp}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2.5 rounded-xl bg-[#05050A] border border-[#1E1E28] hover:border-emerald-800 flex items-center justify-center gap-1.5 text-[#F4F4F8] hover:text-emerald-400 transition-colors cursor-pointer"
                 title="Chat on WhatsApp: +91 9508355456"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
                 <span>WhatsApp</span>
-              </button>
+              </a>
 
               {/* GitHub */}
               <a

@@ -1,24 +1,34 @@
-import React, { useState } from 'react';
-import { 
-  GraduationCap, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  MessageSquare, 
-  Terminal, 
-  ShieldCheck, 
-  Zap, 
-  Activity, 
-  ArrowUpRight,
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  GraduationCap,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
   Code2
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const [probed, setProbed] = useState(false);
+  const probeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (probeTimerRef.current !== null) {
+        window.clearTimeout(probeTimerRef.current);
+      }
+    };
+  }, []);
 
   const runReconciliationProbe = () => {
+    if (probeTimerRef.current !== null) {
+      window.clearTimeout(probeTimerRef.current);
+    }
     setProbed(true);
-    setTimeout(() => setProbed(false), 800);
+    probeTimerRef.current = window.setTimeout(() => {
+      setProbed(false);
+      probeTimerRef.current = null;
+    }, 1500);
   };
 
   return (
@@ -169,6 +179,7 @@ export const Hero: React.FC = () => {
 
               {/* Interactive Deterministic Probe Button */}
               <button
+                type="button"
                 onClick={runReconciliationProbe}
                 className="w-full mt-3 flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-white bg-[#161622] hover:bg-[#1E1E28] border border-[#2D2D3F] hover:border-[#8B5CF6] transition-all cursor-pointer"
               >

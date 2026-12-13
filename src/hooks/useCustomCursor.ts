@@ -29,9 +29,18 @@ export const useCustomCursor = (): CursorState => {
   const isVisibleRef = useRef(false);
   const isClickingRef = useRef(false);
   const animFrameId = useRef<number | null>(null);
+  const lastEmittedRef = useRef<CursorState>({
+    x: -100,
+    y: -100,
+    smoothX: -100,
+    smoothY: -100,
+    isHovering: false,
+    isClicking: false,
+    isVisible: false,
+    isTouchDevice: false,
+  });
 
   useEffect(() => {
-    // Check for touch / mobile device
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     if (isTouch) {
       setCursor((prev) => ({ ...prev, isTouchDevice: true }));
@@ -45,18 +54,17 @@ export const useCustomCursor = (): CursorState => {
         smoothPos.current = { x: e.clientX, y: e.clientY };
       }
 
-      // Detect if hovering over an interactive element or project card
       const target = e.target as HTMLElement | null;
       if (target) {
         const isInteractive = Boolean(
           target.closest('button') ||
-          target.closest('a') ||
-          target.closest('input') ||
-          target.closest('textarea') ||
-          target.closest('[role="button"]') ||
-          target.closest('.cursor-pointer') ||
-          target.closest('[data-cursor-magnetic]') ||
-          target.closest('.group')
+            target.closest('a') ||
+            target.closest('input') ||
+            target.closest('textarea') ||
+            target.closest('[role="button"]') ||
+            target.closest('.cursor-pointer') ||
+            target.closest('[data-cursor-magnetic]') ||
+            target.closest('.group')
         );
         isHoveringRef.current = isInteractive;
       }
@@ -76,30 +84,52 @@ export const useCustomCursor = (): CursorState => {
 
     const handleMouseLeave = () => {
       isVisibleRef.current = false;
+      isClickingRef.current = false;
+      isHoveringRef.current = false;
     };
 
-    // Smooth physics loop for magnetic trailing
     const render = () => {
-      // Linear interpolation (lerp) factor: 0.18 for sleek responsiveness
       const lerp = 0.18;
-      smoothPos.current.x += (mousePos.current.x - smoothPos.current.x) * lerp;
-      smoothPos.current.y += (mousePos.current.y - smoothPos.current.y) * lerp;
+      const dx = mousePos.current.x - smoothPos.current.x;
+      const dy = mousePos.current.y - smoothPos.current.y;
 
-      setCursor({
-        x: mousePos.current.x,
-        y: mousePos.current.y,
-        smoothX: smoothPos.current.x,
-        smoothY: smoothPos.current.y,
-        isHovering: isHoveringRef.current,
-        isClicking: isClickingRef.current,
-        isVisible: isVisibleRef.current,
-        isTouchDevice: false,
-      });
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+        smoothPos.current.x = mousePos.current.x;
+        smoothPos.current.y = mousePos.current.y;
+      } else {
+        smoothPos.current.x += dx * lerp;
+        smoothPos.current.y += dy * lerp;
+      }
+
+      const prev = lastEmittedRef.current;
+      const hasChanged =
+        Math.abs(prev.x - mousePos.current.x) >= 0.1 ||
+        Math.abs(prev.y - mousePos.current.y) >= 0.1 ||
+        Math.abs(prev.smoothX - smoothPos.current.x) >= 0.1 ||
+        Math.abs(prev.smoothY - smoothPos.current.y) >= 0.1 ||
+        prev.isHovering !== isHoveringRef.current ||
+        prev.isClicking !== isClickingRef.current ||
+        prev.isVisible !== isVisibleRef.current;
+
+      if (hasChanged) {
+        const nextState: CursorState = {
+          x: mousePos.current.x,
+          y: mousePos.current.y,
+          smoothX: smoothPos.current.x,
+          smoothY: smoothPos.current.y,
+          isHovering: isHoveringRef.current,
+          isClicking: isClickingRef.current,
+          isVisible: isVisibleRef.current,
+          isTouchDevice: false,
+        };
+        lastEmittedRef.current = nextState;
+        setCursor(nextState);
+      }
 
       animFrameId.current = requestAnimationFrame(render);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
     document.addEventListener('mouseenter', handleMouseEnter);
@@ -113,7 +143,7 @@ export const useCustomCursor = (): CursorState => {
       window.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('mouseenter', handleMouseEnter);
       document.removeEventListener('mouseleave', handleMouseLeave);
-      if (animFrameId.current) {
+      if (animFrameId.current !== null) {
         cancelAnimationFrame(animFrameId.current);
       }
     };

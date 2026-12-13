@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ShoppingCart, ArrowLeftRight, CheckCircle2, AlertTriangle, Lock, Download, Upload, Terminal, Code2 } from 'lucide-react';
+import { ArrowLeftRight, CheckCircle2, AlertTriangle, Lock, Download, Upload } from 'lucide-react';
 
 export const SchoolPosEngine: React.FC = () => {
   const [swapped, setSwapped] = useState(false);
   const [activeTab, setActiveTab] = useState<'ui' | 'payload'>('ui');
+  const [ingestMessage, setIngestMessage] = useState(false);
 
   const handleExportCSV = () => {
     const csvContent = 
@@ -16,7 +17,10 @@ export const SchoolPosEngine: React.FC = () => {
     const link = document.createElement('a');
     link.href = url;
     link.download = `reconciled_ledger_${Date.now()}.csv`;
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -277,13 +281,20 @@ export const SchoolPosEngine: React.FC = () => {
               </button>
 
               <button
-                onClick={() => alert('Excel Ingest: Ready to map legacy register files with schema validation.')}
+                type="button"
+                onClick={() => setIngestMessage((prev) => !prev)}
                 className="flex items-center justify-center gap-1.5 p-2 rounded-lg bg-[#070A12] hover:bg-slate-900 text-slate-200 border border-slate-700 hover:border-[#0066FF] transition-colors cursor-pointer"
               >
                 <Upload className="w-3.5 h-3.5 text-[#0066FF]" />
                 <span>1-Click Excel Ingest</span>
               </button>
             </div>
+
+            {ingestMessage && (
+              <div className="mt-2.5 p-2 rounded bg-blue-950/40 border border-blue-900/60 text-[11px] font-mono text-blue-300">
+                Excel Ingest: Ready to map legacy register files with schema validation.
+              </div>
+            )}
           </div>
         </div>
       </div>

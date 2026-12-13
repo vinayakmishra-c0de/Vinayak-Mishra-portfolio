@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  ArrowUpRight, 
-  ArrowLeftRight, 
-  CheckCircle2, 
-  AlertOctagon, 
-  Download, 
-  Zap, 
-  Terminal, 
-  ShoppingCart, 
-  Building2, 
-  FileSpreadsheet,
-  Layers,
-  Sparkles
+import {
+  ArrowLeftRight,
+  CheckCircle2,
+  AlertOctagon,
+  Download,
+  Zap,
+  ShoppingCart,
+  Building2,
+  FileSpreadsheet
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -41,7 +37,10 @@ export const ProjectsShowcase: React.FC = () => {
     const link = document.createElement('a');
     link.href = url;
     link.download = `normalized_ledger_${Date.now()}.csv`;
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -153,6 +152,7 @@ export const ProjectsShowcase: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setSwapped(!swapped)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-white bg-[#8B5CF6] hover:bg-[#7C3AED] transition-all cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.3)]"
                 >
@@ -268,6 +268,7 @@ export const ProjectsShowcase: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setCreditBreached(!creditBreached)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-white bg-[#161622] hover:bg-[#1E1E28] border border-[#2D2D3F] hover:border-[#8B5CF6] transition-all cursor-pointer"
                 >
@@ -372,6 +373,7 @@ export const ProjectsShowcase: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleExportCSV}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] transition-all cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.3)]"
                 >

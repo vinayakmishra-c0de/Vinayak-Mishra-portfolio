@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, FileSpreadsheet, ShieldAlert, TrendingUp, ShieldCheck, Lock, Check } from 'lucide-react';
+import { FileText, FileSpreadsheet, ShieldAlert, TrendingUp, ShieldCheck, Lock } from 'lucide-react';
 
 export const ArchitecturePrinciples: React.FC = () => {
   const principles = [

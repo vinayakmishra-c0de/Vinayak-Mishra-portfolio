@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DollarSign, Building2, Flame, AlertOctagon, CheckCircle2, Zap, SlidersHorizontal } from 'lucide-react';
+import { DollarSign, Building2, Flame, AlertOctagon, CheckCircle2, Zap } from 'lucide-react';
 
 export const WholesalerCapitalEngine: React.FC = () => {
   // Module 2B simulation state

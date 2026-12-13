@@ -45,6 +45,7 @@ export const Footer: React.FC = () => {
               Contact
             </a>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer"
             >

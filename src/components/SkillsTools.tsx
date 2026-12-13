@@ -8,10 +8,8 @@ import {
   GitBranch, 
   Server, 
   Cloud, 
-  Box, 
-  Workflow, 
-  Check,
-  Sparkles
+  Box,
+  Workflow
 } from 'lucide-react';
 
 export const SkillsTools: React.FC = () => {

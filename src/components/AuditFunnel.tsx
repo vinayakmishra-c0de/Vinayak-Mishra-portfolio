@@ -7,10 +7,21 @@ export const AuditFunnel: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('vinayakmishra923@gmail.com');
+  const whatsappUrl = `https://wa.me/919508355456?text=${encodeURIComponent(
+    "Hi Vinayak, I'd like to request an operations audit for our business."
+  )}`;
+
+  const handleCopyEmail = async () => {
+    const email = 'vinayakmishra923@gmail.com';
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      }
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -21,14 +32,9 @@ export const AuditFunnel: React.FC = () => {
       `From: ${clientEmail || 'Operations Prospect'}\n\n` +
       `Where our business is bleeding time or money:\n${inquiryText}`
     );
-    window.open(`mailto:vinayakmishra923@gmail.com?subject=${subject}&body=${body}`, '_blank');
-  };
-
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent(
-      `Hi Vinayak, I'd like to request an operations audit for our business.`
-    );
-    window.open(`https://wa.me/?text=${text}`, '_blank');
+    const link = document.createElement('a');
+    link.href = `mailto:vinayakmishra923@gmail.com?subject=${subject}&body=${body}`;
+    link.click();
   };
 
   return (
@@ -122,6 +128,7 @@ export const AuditFunnel: React.FC = () => {
                     <span className="truncate">Email</span>
                   </a>
                   <button
+                    type="button"
                     onClick={handleCopyEmail}
                     className="p-1 text-slate-500 hover:text-white cursor-pointer"
                     title="Copy email"
@@ -131,20 +138,21 @@ export const AuditFunnel: React.FC = () => {
                 </div>
 
                 {/* WhatsApp */}
-                <button
-                  type="button"
-                  onClick={handleWhatsApp}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-[#070A12] border border-[#1E293B] hover:border-emerald-800 flex items-center justify-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors cursor-pointer"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
                   <span>WhatsApp</span>
-                </button>
+                </a>
 
                 {/* GitHub */}
                 <a
-                  href="https://github.com"
+                  href="https://github.com/vinayakmishra-c0de"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-[#070A12] border border-[#1E293B] hover:border-slate-600 flex items-center justify-center gap-1.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
@@ -153,9 +161,9 @@ export const AuditFunnel: React.FC = () => {
 
                 {/* LinkedIn */}
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/vinayak-mishra-43545a300/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-[#070A12] border border-[#1E293B] hover:border-blue-700 flex items-center justify-center gap-1.5 text-slate-300 hover:text-blue-400 transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5 text-blue-400" />

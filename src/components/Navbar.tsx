@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -30,31 +30,36 @@ export const Navbar: React.FC = () => {
 
         {/* Center Links: About, Projects, Experience, Skills, Contact */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-wider text-[#9494A8]">
-          <button 
+          <button
+            type="button"
             onClick={() => scrollTo('about')}
             className="hover:text-white transition-colors cursor-pointer"
           >
             About
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => scrollTo('projects')}
             className="hover:text-white transition-colors cursor-pointer"
           >
             Projects
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => scrollTo('experience')}
             className="hover:text-white transition-colors cursor-pointer"
           >
             Experience
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => scrollTo('skills')}
             className="hover:text-white transition-colors cursor-pointer"
           >
             Skills
           </button>
-          <button 
+          <button
+            type="button"
             onClick={() => scrollTo('contact')}
             className="hover:text-white transition-colors cursor-pointer"
           >
@@ -65,6 +70,7 @@ export const Navbar: React.FC = () => {
         {/* Right: "Let's Talk" CTA button with glowing hover border */}
         <div className="hidden sm:flex items-center gap-3">
           <button
+            type="button"
             onClick={() => scrollTo('contact')}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] rounded-xl transition-all shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_25px_rgba(139,92,246,0.6)] cursor-pointer"
           >
@@ -76,9 +82,11 @@ export const Navbar: React.FC = () => {
         {/* Mobile toggle */}
         <div className="flex items-center gap-2 md:hidden">
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-[#9494A8] hover:text-white rounded-lg bg-[#161622] border border-[#1E1E28]"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -89,31 +97,36 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="md:hidden mt-2 rounded-2xl border border-[#1E1E28] bg-[#0E0E14]/95 backdrop-blur-xl p-5 space-y-3 shadow-2xl">
           <div className="flex flex-col gap-1 text-xs font-mono uppercase tracking-wider text-[#9494A8]">
-            <button 
+            <button
+              type="button"
               onClick={() => scrollTo('about')}
               className="text-left py-2.5 px-3 rounded hover:bg-[#161622] hover:text-white cursor-pointer"
             >
               01 // About
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => scrollTo('projects')}
               className="text-left py-2.5 px-3 rounded hover:bg-[#161622] hover:text-white cursor-pointer"
             >
               02 // Projects
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => scrollTo('experience')}
               className="text-left py-2.5 px-3 rounded hover:bg-[#161622] hover:text-white cursor-pointer"
             >
               03 // Experience
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => scrollTo('skills')}
               className="text-left py-2.5 px-3 rounded hover:bg-[#161622] hover:text-white cursor-pointer"
             >
               04 // Skills
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => scrollTo('contact')}
               className="text-left py-2.5 px-3 rounded hover:bg-[#161622] hover:text-white cursor-pointer"
             >
@@ -122,6 +135,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           <button
+            type="button"
             onClick={() => scrollTo('contact')}
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#8B5CF6] hover:bg-[#7C3AED] rounded-xl transition-all cursor-pointer mt-2"
           >
